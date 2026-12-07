@@ -1,51 +1,66 @@
 # codeorphan-deadcode-apoptosis
 
-Zero-dependency Python 3.11+ static-analysis and lifecycle-hygiene toolkit consolidating four BWI concepts into one deterministic CLI and MCP server:
+[![CI](https://github.com/skupriienko/codeorphan-deadcode-apoptosis/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/codeorphan-deadcode-apoptosis/actions/workflows/ci.yml)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
+![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)
+![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-purple.svg)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-green.svg)
+[![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-teal.svg)](https://skupriienko.github.io/#ai-lab)
 
-1. **CodeOrphan (#166)**: Cross-module dead AST symbol hunter, zombie CLI flag detector (`argparse`/`click`), and unreferenced `.env` variable scanner.
-2. **Entropy.dev (#165)**: Shannon structural architecture drift delta ($H = -\sum p_i \log_2 p_i$) across module symbol and import distributions.
-3. **Thermal Death (#130)**: Dormant repository cooling scorer ($e^{-\lambda t}$) and deterministic SHA-256 archival tombstone manifest generator.
-4. **Apoptoza (#161)**: Programmed TTL deprecation and self-pruning marker gate (`# APOPTOSIS: ttl=YYYY-MM-DD owner=... reason="..."`).
+> Zero-dependency cross-module dead AST symbol, zombie CLI flag, and unreferenced env-var hunter; Shannon structural entropy drift detector; thermal-death tombstoner; and TTL apoptosis gate.
 
-## Installation & Verification
+## Why It Exists
 
-No third-party runtime dependencies (`dependencies = []`, Python `>=3.11`).
+Dead symbols, forgotten CLI flags, orphaned `.env` variables, and expired deprecation markers silently bloat codebases and confuse AI agents. `codeorphan-deadcode-apoptosis` combines AST reachability analysis, Shannon entropy drift tracking, repository thermal-death scoring, and programmed TTL apoptosis gates.
+
+## First-Principles Architecture
+
+- **`engine.py` & `models.py`**:
+  - `scan_code_orphans` — Cross-module dead AST symbol hunter, zombie CLI flag detector, and unreferenced `.env` variable scanner.
+  - `measure_entropy_delta` — Shannon structural architecture drift delta (`H = -sum(p_i * log2(p_i))`) across symbol and import distributions.
+  - `evaluate_thermal_death` — Dormant repository cooling scorer (`e^(-lambda * t)`) and SHA-256 archival tombstone manifest generator.
+  - `evaluate_apoptosis_gate` — Programmed TTL deprecation gate (`# APOPTOSIS: ttl=YYYY-MM-DD owner=... reason="..."`).
+  - `run_full_audit` — Unified codebase lifecycle-hygiene report.
+- **`cli.py` & `mcp_server.py`**: 6 CLI subcommands (`orphans`, `entropy`, `thermal-death`, `apoptosis`, `audit`, `verify-license`) and 6 MCP tools.
+
+## Installation
 
 ```bash
-PYTHONPATH=src pytest -W error
-ruff check .
-mypy --strict src
+pip install "git+https://github.com/skupriienko/codeorphan-deadcode-apoptosis.git"
 ```
 
-## CLI Usage
+## CLI Quickstart
 
 ```bash
-# 1. Hunt dead AST symbols, zombie CLI flags, and unreferenced env vars
 codeorphan-deadcode-apoptosis orphans --root .
-
-# 2. Measure Shannon structural entropy and drift delta
-codeorphan-deadcode-apoptosis entropy --root . --baseline-entropy 1.25
-
-# 3. Evaluate repository dormancy and generate tombstone manifest
-codeorphan-deadcode-apoptosis thermal-death --root . --half-life-days 90
-
-# 4. Enforce programmed TTL apoptosis markers
-codeorphan-deadcode-apoptosis apoptosis --root . --now-date 2026-12-07
-
-# 5. Combined audit report
+codeorphan-deadcode-apoptosis apoptosis --root . --today 2026-12-01
 codeorphan-deadcode-apoptosis audit --root .
 ```
 
-## MCP Server (Protocol `2026-07-28`)
+## Python API Quickstart
 
-Start the stdio JSON-RPC 2.0 server (with 4 MiB line guard):
+```python
+from codeorphan_deadcode_apoptosis import evaluate_apoptosis_gate, run_full_audit
 
-```bash
-codeorphan-deadcode-apoptosis-mcp
+audit = run_full_audit(".")
+gate = evaluate_apoptosis_gate(".", today="2026-12-01")
 ```
 
-Tools: `cda_scan_orphans`, `cda_entropy_delta`, `cda_thermal_death`, `cda_apoptosis_gate`, `cda_full_audit`, `cda_verify_license`.
+## MCP Server Configuration
 
-## Licensing
+Add `codeorphan-deadcode-apoptosis-mcp` (`protocolVersion: 2026-07-28`) to any stdio-compatible MCP client:
 
-Open-Core Dual-Contour Model: **Apache-2.0** ([`LICENSE`](LICENSE)) for the core CLI and analysis engines, plus **Common Paper Software License Agreement v1.0** ([`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md)) for enterprise CI/CD fleets (`>=200` employees or `>=$10M` revenue).
+```json
+{
+  "mcpServers": {
+    "codeorphan-deadcode-apoptosis": {
+      "command": "codeorphan-deadcode-apoptosis-mcp",
+      "args": []
+    }
+  }
+}
+```
+
+## License
+
+Licensed under **Apache-2.0** for open-source and **Community Seed** use (free for organizations with `<200` employees and `<$10M` annual revenue). See [`LICENSE`](LICENSE) and [`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md) for commercial SLA and enterprise licensing terms.
