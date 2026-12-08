@@ -6,12 +6,12 @@ from pathlib import Path
 
 import pytest
 
-from codeorphan_deadcode_apoptosis.engine import (
+from apoptosis.engine import (
     evaluate_apoptosis_gate,
     evaluate_thermal_death,
     measure_entropy_delta,
 )
-from codeorphan_deadcode_apoptosis.license_guard import verify_license_token
+from apoptosis.license_guard import verify_license_token
 
 
 def test_mutation_apoptosis_one_day_boundary(tmp_path: Path) -> None:

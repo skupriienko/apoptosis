@@ -1,4 +1,4 @@
-"""Zero-dependency CLI for codeorphan-deadcode-apoptosis."""
+"""Zero-dependency CLI for apoptosis."""
 from __future__ import annotations
 
 import argparse
@@ -18,7 +18,7 @@ from .license_guard import verify_license_token
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="codeorphan-deadcode-apoptosis",
+        prog="apoptosis",
         description="Dead AST hunter, Shannon entropy drift, thermal-death tombstoner, and TTL apoptosis gate.",
     )
     sub = parser.add_subparsers(dest="command", required=True)

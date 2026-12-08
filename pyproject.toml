@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "codeorphan-deadcode-apoptosis"
-version = "1.0.0"
-description = "Zero-dependency cross-module dead AST symbol, zombie CLI flag, and unreferenced env-var hunter; Shannon structural architecture drift delta; dormant repo thermal-death tombstoner; and programmed TTL apoptosis deprecation gate with CLI and MCP server."
+name = "apoptosis"
+version = "1.0.1"
+description = "Stop shipping dead code, zombie CLI flags, and expired deprecation shims: cross-module AST orphan hunter, Shannon entropy drift detector, dormancy tombstoner, and TTL apoptosis gate."
 readme = "README.md"
 authors = [
     { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -39,14 +39,14 @@ dev = [
 ]
 
 [project.scripts]
-codeorphan-deadcode-apoptosis = "codeorphan_deadcode_apoptosis.cli:main"
-codeorphan-deadcode-apoptosis-mcp = "codeorphan_deadcode_apoptosis.mcp_server:main"
+apoptosis = "apoptosis.cli:main"
+apoptosis-mcp = "apoptosis.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-codeorphan_deadcode_apoptosis = ["py.typed"]
+apoptosis = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -67,6 +67,6 @@ ignore_missing_imports = true
 
 [project.urls]
 Homepage = "https://skupriienko.github.io/"
-Repository = "https://github.com/skupriienko/codeorphan-deadcode-apoptosis"
+Repository = "https://github.com/skupriienko/apoptosis"
 Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
-Issues = "https://github.com/skupriienko/codeorphan-deadcode-apoptosis/issues"
+Issues = "https://github.com/skupriienko/apoptosis/issues"

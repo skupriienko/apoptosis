@@ -5,12 +5,12 @@ import io
 import json
 from pathlib import Path
 
-from codeorphan_deadcode_apoptosis.engine import (
+from apoptosis.engine import (
     evaluate_apoptosis_gate,
     measure_entropy_delta,
     scan_code_orphans,
 )
-from codeorphan_deadcode_apoptosis.mcp_server import MAX_STDIN_LINE_BYTES, run_stdio_server
+from apoptosis.mcp_server import MAX_STDIN_LINE_BYTES, run_stdio_server
 
 
 def test_fuzz_malformed_python_and_env_files(tmp_path: Path) -> None:

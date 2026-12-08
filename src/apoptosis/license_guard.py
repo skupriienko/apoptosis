@@ -1,4 +1,4 @@
-"""Offline and online HMAC-SHA256 commercial license verification for codeorphan-deadcode-apoptosis."""
+"""Offline and online HMAC-SHA256 commercial license verification for apoptosis."""
 from __future__ import annotations
 
 import hashlib
@@ -6,7 +6,7 @@ import hmac
 import os
 from typing import Any
 
-DEFAULT_HMAC_SECRET = "codeorphan-deadcode-apoptosis-community-seed-secret"
+DEFAULT_HMAC_SECRET = "apoptosis-community-seed-secret"
 
 
 def issue_offline_token(org: str, tier: str = "pro", secret: str | None = None) -> str:

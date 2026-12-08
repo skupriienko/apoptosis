@@ -9,7 +9,7 @@ from pathlib import Path
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from codeorphan_deadcode_apoptosis.engine import (
+from apoptosis.engine import (
     evaluate_apoptosis_gate,
     evaluate_thermal_death,
     measure_entropy_delta,

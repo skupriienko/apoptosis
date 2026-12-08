@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from codeorphan_deadcode_apoptosis.cli import main as cli_main
-from codeorphan_deadcode_apoptosis.mcp_server import PROTOCOL_VERSION, run_stdio_server
+from apoptosis.cli import main as cli_main
+from apoptosis.mcp_server import PROTOCOL_VERSION, run_stdio_server
 
 
 def test_integration_cli_all_subcommands(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

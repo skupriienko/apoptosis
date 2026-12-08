@@ -6,13 +6,13 @@ from pathlib import Path
 
 import pytest
 
-from codeorphan_deadcode_apoptosis.engine import (
+from apoptosis.engine import (
     evaluate_apoptosis_gate,
     evaluate_thermal_death,
     measure_entropy_delta,
     scan_code_orphans,
 )
-from codeorphan_deadcode_apoptosis.license_guard import issue_offline_token, verify_license_token
+from apoptosis.license_guard import issue_offline_token, verify_license_token
 
 
 def test_scan_code_orphans_detects_dead_symbol_zombie_flag_and_env(tmp_path: Path) -> None:

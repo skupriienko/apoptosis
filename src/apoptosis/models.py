@@ -1,4 +1,4 @@
-"""Immutable data models for codeorphan-deadcode-apoptosis."""
+"""Immutable data models for apoptosis."""
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
