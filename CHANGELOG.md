@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.2] - 2026-12-12
+
+### Changed
+- Standardized CI matrix, packaging floors, 5-tier smoke tests, and release hygiene.
+
 ## [1.0.1] - 2026-12-08
 - Renamed package and repository from `codeorphan-deadcode-apoptosis` (`codeorphan_deadcode_apoptosis`) to `apoptosis` (`apoptosis`).
 - Added `examples/quickstart.py` and `docs/spec.md`.

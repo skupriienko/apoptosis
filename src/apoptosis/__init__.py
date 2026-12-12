@@ -10,7 +10,7 @@ from .engine import (
 )
 from .license_guard import issue_offline_token, verify_license_token
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 
 __all__ = [
     "__version__",
