@@ -1,4 +1,5 @@
 """Offline and online HMAC-SHA256 commercial license verification for apoptosis."""
+
 from __future__ import annotations
 
 import hashlib
@@ -13,7 +14,9 @@ def issue_offline_token(org: str, tier: str = "pro", secret: str | None = None) 
     """Issue a deterministic ``cda_offline_<org>_<tier>_<sig>`` token."""
     clean_org = org.strip().replace("_", "-") or "org"
     clean_tier = tier.strip().replace("_", "-") or "pro"
-    key = (secret or os.environ.get("CODEORPHAN_LICENSE_SECRET") or DEFAULT_HMAC_SECRET).encode("utf-8")
+    key = (secret or os.environ.get("CODEORPHAN_LICENSE_SECRET") or DEFAULT_HMAC_SECRET).encode(
+        "utf-8"
+    )
     msg = f"{clean_org}:{clean_tier}".encode()
     sig = hmac.new(key, msg, hashlib.sha256).hexdigest()[:24]
     return f"cda_offline_{clean_org}_{clean_tier}_{sig}"

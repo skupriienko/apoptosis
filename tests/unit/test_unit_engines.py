@@ -1,4 +1,5 @@
 """Unit tests for all four consolidated engines and license guard."""
+
 from __future__ import annotations
 
 import os
@@ -56,9 +57,7 @@ def test_scan_code_orphans_detects_dead_symbol_zombie_flag_and_env(tmp_path: Pat
 
 def test_scan_code_orphans_respects_all_exports(tmp_path: Path) -> None:
     (tmp_path / "public_api.py").write_text(
-        "__all__ = ['exported_fn']\n\n"
-        "def exported_fn() -> int:\n"
-        "    return 1\n",
+        "__all__ = ['exported_fn']\n\ndef exported_fn() -> int:\n    return 1\n",
         encoding="utf-8",
     )
     res = scan_code_orphans(tmp_path)
@@ -93,9 +92,9 @@ def test_evaluate_thermal_death_and_tombstone_write(tmp_path: Path) -> None:
 
 def test_evaluate_apoptosis_gate_states(tmp_path: Path) -> None:
     (tmp_path / "legacy.py").write_text(
-        "# APOPTOSIS: ttl=2026-12-01 owner=platform reason=\"remove v1\"\n"
-        "# APOPTOSIS: ttl=2026-12-15 owner=core reason=\"migrate v2\"\n"
-        "# APOPTOSIS: ttl=2027-06-01 owner=core reason=\"future cleanup\"\n",
+        '# APOPTOSIS: ttl=2026-12-01 owner=platform reason="remove v1"\n'
+        '# APOPTOSIS: ttl=2026-12-15 owner=core reason="migrate v2"\n'
+        '# APOPTOSIS: ttl=2027-06-01 owner=core reason="future cleanup"\n',
         encoding="utf-8",
     )
     res = evaluate_apoptosis_gate(tmp_path, now_date="2026-12-07", warning_window_days=14)
@@ -122,5 +121,7 @@ def test_license_guard_tokens(monkeypatch: pytest.MonkeyPatch) -> None:
     assert live["valid"] is True
     assert live["tier"] == "pro_live"
 
-    bad = verify_license_token("cda_offline_acme_pro_000000000000000000000000", secret="unit-secret")
+    bad = verify_license_token(
+        "cda_offline_acme_pro_000000000000000000000000", secret="unit-secret"
+    )
     assert bad["valid"] is False

@@ -1,4 +1,5 @@
 """Fuzz and resilience tests for malformed inputs and oversized payloads."""
+
 from __future__ import annotations
 
 import io
@@ -15,7 +16,9 @@ from apoptosis.mcp_server import MAX_STDIN_LINE_BYTES, run_stdio_server
 
 def test_fuzz_malformed_python_and_env_files(tmp_path: Path) -> None:
     (tmp_path / "broken.py").write_text("def incomplete(:\n    pass\n", encoding="utf-8")
-    (tmp_path / ".env").write_text("# comment\nINVALID_LINE_NO_EQ\nVALID_KEY=123\n", encoding="utf-8")
+    (tmp_path / ".env").write_text(
+        "# comment\nINVALID_LINE_NO_EQ\nVALID_KEY=123\n", encoding="utf-8"
+    )
 
     orphans = scan_code_orphans(tmp_path)
     entropy = measure_entropy_delta(tmp_path)

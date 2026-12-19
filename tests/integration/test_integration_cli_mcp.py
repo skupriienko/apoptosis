@@ -1,4 +1,5 @@
 """End-to-end integration tests for CLI and MCP stdio server."""
+
 from __future__ import annotations
 
 import io
@@ -11,11 +12,11 @@ from apoptosis.cli import main as cli_main
 from apoptosis.mcp_server import PROTOCOL_VERSION, run_stdio_server
 
 
-def test_integration_cli_all_subcommands(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_integration_cli_all_subcommands(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
     (tmp_path / "app.py").write_text(
-        "# APOPTOSIS: ttl=2027-01-01 owner=team reason=ok\n"
-        "def main() -> int:\n"
-        "    return 0\n",
+        "# APOPTOSIS: ttl=2027-01-01 owner=team reason=ok\ndef main() -> int:\n    return 0\n",
         encoding="utf-8",
     )
 
@@ -44,7 +45,9 @@ def test_integration_cli_all_subcommands(tmp_path: Path, capsys: pytest.CaptureF
     assert out_lic["valid"] is True
 
 
-def test_integration_cli_apoptosis_gate_fails_on_expired(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_integration_cli_apoptosis_gate_fails_on_expired(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
     (tmp_path / "expired.py").write_text(
         "# APOPTOSIS: ttl=2026-01-01 owner=team reason=old\n",
         encoding="utf-8",
@@ -77,7 +80,10 @@ def test_integration_mcp_stdio_protocol_and_tools(tmp_path: Path) -> None:
             "jsonrpc": "2.0",
             "id": 5,
             "method": "tools/call",
-            "params": {"name": "cda_full_audit", "arguments": {"root": str(tmp_path), "now_date": "2026-12-07"}},
+            "params": {
+                "name": "cda_full_audit",
+                "arguments": {"root": str(tmp_path), "now_date": "2026-12-07"},
+            },
         },
     ]
     stdin = io.StringIO("\n".join(json.dumps(r) for r in requests) + "\n")

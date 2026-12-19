@@ -1,4 +1,5 @@
 """Zero-dependency CLI for apoptosis."""
+
 from __future__ import annotations
 
 import argparse
@@ -23,33 +24,61 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_orphans = sub.add_parser("orphans", help="Hunt dead AST symbols, zombie CLI flags, and unreferenced env vars.")
+    p_orphans = sub.add_parser(
+        "orphans", help="Hunt dead AST symbols, zombie CLI flags, and unreferenced env vars."
+    )
     p_orphans.add_argument("--root", default=".", help="Target repository root path.")
-    p_orphans.add_argument("--include-tests", action="store_true", help="Include test_* symbols in dead symbol scan.")
+    p_orphans.add_argument(
+        "--include-tests", action="store_true", help="Include test_* symbols in dead symbol scan."
+    )
 
-    p_entropy = sub.add_parser("entropy", help="Measure Shannon structural architecture entropy and drift delta.")
+    p_entropy = sub.add_parser(
+        "entropy", help="Measure Shannon structural architecture entropy and drift delta."
+    )
     p_entropy.add_argument("--root", default=".", help="Target repository root path.")
-    p_entropy.add_argument("--baseline-entropy", type=float, default=None, help="Baseline Shannon entropy.")
-    p_entropy.add_argument("--warn-delta", type=float, default=0.35, help="Warning drift delta threshold.")
-    p_entropy.add_argument("--critical-delta", type=float, default=0.75, help="Critical drift delta threshold.")
+    p_entropy.add_argument(
+        "--baseline-entropy", type=float, default=None, help="Baseline Shannon entropy."
+    )
+    p_entropy.add_argument(
+        "--warn-delta", type=float, default=0.35, help="Warning drift delta threshold."
+    )
+    p_entropy.add_argument(
+        "--critical-delta", type=float, default=0.75, help="Critical drift delta threshold."
+    )
 
-    p_thermal = sub.add_parser("thermal-death", help="Evaluate repository dormancy and generate tombstone manifest.")
+    p_thermal = sub.add_parser(
+        "thermal-death", help="Evaluate repository dormancy and generate tombstone manifest."
+    )
     p_thermal.add_argument("--root", default=".", help="Target repository root path.")
-    p_thermal.add_argument("--half-life-days", type=float, default=90.0, help="Cooling half-life in days.")
-    p_thermal.add_argument("--write-tombstone", action="store_true", help="Write TOMBSTONE.json if dormant.")
+    p_thermal.add_argument(
+        "--half-life-days", type=float, default=90.0, help="Cooling half-life in days."
+    )
+    p_thermal.add_argument(
+        "--write-tombstone", action="store_true", help="Write TOMBSTONE.json if dormant."
+    )
 
-    p_apop = sub.add_parser("apoptosis", help="Enforce programmed TTL deprecation/self-pruning markers.")
+    p_apop = sub.add_parser(
+        "apoptosis", help="Enforce programmed TTL deprecation/self-pruning markers."
+    )
     p_apop.add_argument("--root", default=".", help="Target repository root path.")
     p_apop.add_argument("--now-date", default=None, help="Reference ISO date (YYYY-MM-DD).")
-    p_apop.add_argument("--warning-window-days", type=int, default=14, help="Warning window before TTL expiry.")
+    p_apop.add_argument(
+        "--warning-window-days", type=int, default=14, help="Warning window before TTL expiry."
+    )
 
     p_audit = sub.add_parser("audit", help="Run all four consolidated engines in one pass.")
     p_audit.add_argument("--root", default=".", help="Target repository root path.")
-    p_audit.add_argument("--baseline-entropy", type=float, default=None, help="Baseline Shannon entropy.")
-    p_audit.add_argument("--half-life-days", type=float, default=90.0, help="Cooling half-life in days.")
+    p_audit.add_argument(
+        "--baseline-entropy", type=float, default=None, help="Baseline Shannon entropy."
+    )
+    p_audit.add_argument(
+        "--half-life-days", type=float, default=90.0, help="Cooling half-life in days."
+    )
     p_audit.add_argument("--now-date", default=None, help="Reference ISO date (YYYY-MM-DD).")
 
-    p_lic = sub.add_parser("verify-license", help="Verify Community Seed or commercial license token.")
+    p_lic = sub.add_parser(
+        "verify-license", help="Verify Community Seed or commercial license token."
+    )
     p_lic.add_argument("--token", default=None, help="Commercial license token.")
 
     return parser

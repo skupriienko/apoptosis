@@ -1,4 +1,5 @@
 """apoptosis: Dead AST hunter, Shannon entropy drift, thermal-death tombstoner, and TTL apoptosis gate."""
+
 from __future__ import annotations
 
 from .engine import (

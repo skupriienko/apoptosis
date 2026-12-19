@@ -1,4 +1,5 @@
 """Core static-analysis, Shannon entropy, thermal-death, and apoptosis engines."""
+
 from __future__ import annotations
 
 import ast
@@ -22,18 +23,20 @@ from .models import (
     ZombieFlag,
 )
 
-SKIP_DIRS = frozenset({
-    ".git",
-    "__pycache__",
-    ".venv",
-    "venv",
-    "node_modules",
-    ".mypy_cache",
-    ".pytest_cache",
-    ".ruff_cache",
-    "dist",
-    "build",
-})
+SKIP_DIRS = frozenset(
+    {
+        ".git",
+        "__pycache__",
+        ".venv",
+        "venv",
+        "node_modules",
+        ".mypy_cache",
+        ".pytest_cache",
+        ".ruff_cache",
+        "dist",
+        "build",
+    }
+)
 
 APOPTOSIS_RE = re.compile(
     r"#\s*(?:APOPTOSIS|DEPRECATED)\s*:?\s*"
@@ -104,7 +107,11 @@ def _extract_cli_flag(node: ast.Call) -> tuple[str, str] | None:
 
     long_flag: str | None = None
     for arg in node.args:
-        if isinstance(arg, ast.Constant) and isinstance(arg.value, str) and arg.value.startswith("--"):
+        if (
+            isinstance(arg, ast.Constant)
+            and isinstance(arg.value, str)
+            and arg.value.startswith("--")
+        ):
             long_flag = arg.value
             break
     if long_flag is None:
@@ -112,7 +119,11 @@ def _extract_cli_flag(node: ast.Call) -> tuple[str, str] | None:
 
     dest = long_flag.lstrip("-").replace("-", "_")
     for kw in node.keywords:
-        if kw.arg == "dest" and isinstance(kw.value, ast.Constant) and isinstance(kw.value.value, str):
+        if (
+            kw.arg == "dest"
+            and isinstance(kw.value, ast.Constant)
+            and isinstance(kw.value.value, str)
+        ):
             dest = kw.value.value
             break
     return long_flag, dest
@@ -129,9 +140,9 @@ def _extract_all_exports(tree: ast.Module) -> set[str]:
                     and target.id == "__all__"
                     and isinstance(stmt.value, (ast.List, ast.Tuple, ast.Set))
                 ):
-                        for elt in stmt.value.elts:
-                            if isinstance(elt, ast.Constant) and isinstance(elt.value, str):
-                                exports.add(elt.value)
+                    for elt in stmt.value.elts:
+                        if isinstance(elt, ast.Constant) and isinstance(elt.value, str):
+                            exports.add(elt.value)
     return exports
 
 
@@ -149,7 +160,9 @@ def scan_code_orphans(root: str | Path, ignore_tests: bool = True) -> dict[str, 
     parsed_trees: list[tuple[str, ast.Module, bool]] = []
     for py_file in py_files:
         rel = str(py_file.relative_to(root_path))
-        is_test_file = py_file.name.startswith("test_") or "tests" in py_file.relative_to(root_path).parts
+        is_test_file = (
+            py_file.name.startswith("test_") or "tests" in py_file.relative_to(root_path).parts
+        )
         try:
             source = py_file.read_text(encoding="utf-8")
             tree = ast.parse(source, filename=rel)
@@ -168,7 +181,9 @@ def scan_code_orphans(root: str | Path, ignore_tests: bool = True) -> dict[str, 
                     if name == "main" or name.startswith(("_", "test_")):
                         continue
                     kind = "class" if isinstance(stmt, ast.ClassDef) else "function"
-                    definitions.append(DeadSymbol(module=rel, name=name, kind=kind, lineno=stmt.lineno))
+                    definitions.append(
+                        DeadSymbol(module=rel, name=name, kind=kind, lineno=stmt.lineno)
+                    )
 
         for node in ast.walk(tree):
             if isinstance(node, ast.Call):
@@ -176,7 +191,9 @@ def scan_code_orphans(root: str | Path, ignore_tests: bool = True) -> dict[str, 
                 if flag_info is not None:
                     flag, dest = flag_info
                     flag_def_nodes.add(id(node))
-                    cli_flags.append((ZombieFlag(module=rel, flag=flag, dest=dest, lineno=node.lineno), id(node)))
+                    cli_flags.append(
+                        (ZombieFlag(module=rel, flag=flag, dest=dest, lineno=node.lineno), id(node))
+                    )
             env_name = _extract_env_ref_name(node)
             if env_name is not None:
                 referenced_env_vars.add(env_name)
@@ -251,7 +268,10 @@ def measure_entropy_delta(
         weight = sum(
             1
             for stmt in tree.body
-            if isinstance(stmt, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Import, ast.ImportFrom))
+            if isinstance(
+                stmt,
+                (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Import, ast.ImportFrom),
+            )
         )
         if weight > 0:
             module_weights[rel] = weight
@@ -265,7 +285,9 @@ def measure_entropy_delta(
         normalized_entropy = 0.0
     else:
         current_entropy = -sum(
-            (w / total_symbols) * math.log2(w / total_symbols) for w in module_weights.values() if w > 0
+            (w / total_symbols) * math.log2(w / total_symbols)
+            for w in module_weights.values()
+            if w > 0
         )
         max_entropy = math.log2(module_count)
         normalized_entropy = current_entropy / max_entropy if max_entropy > 0 else 0.0

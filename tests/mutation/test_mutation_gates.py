@@ -1,4 +1,5 @@
 """Mutation sensitivity tests for boundary conditions and enforcement gates."""
+
 from __future__ import annotations
 
 import os
@@ -15,7 +16,9 @@ from apoptosis.license_guard import verify_license_token
 
 
 def test_mutation_apoptosis_one_day_boundary(tmp_path: Path) -> None:
-    (tmp_path / "m.py").write_text("# APOPTOSIS: ttl=2026-12-07 owner=ops reason=cutoff\n", encoding="utf-8")
+    (tmp_path / "m.py").write_text(
+        "# APOPTOSIS: ttl=2026-12-07 owner=ops reason=cutoff\n", encoding="utf-8"
+    )
 
     on_day = evaluate_apoptosis_gate(tmp_path, now_date="2026-12-07")
     day_after = evaluate_apoptosis_gate(tmp_path, now_date="2026-12-08")
@@ -27,9 +30,15 @@ def test_mutation_entropy_status_thresholds(tmp_path: Path) -> None:
     (tmp_path / "a.py").write_text("def a() -> None:\n    pass\n", encoding="utf-8")
     (tmp_path / "b.py").write_text("def b() -> None:\n    pass\n", encoding="utf-8")
 
-    stable = measure_entropy_delta(tmp_path, baseline_entropy=0.9, warn_delta=0.35, critical_delta=0.75)
-    warn = measure_entropy_delta(tmp_path, baseline_entropy=0.6, warn_delta=0.35, critical_delta=0.75)
-    crit = measure_entropy_delta(tmp_path, baseline_entropy=0.2, warn_delta=0.35, critical_delta=0.75)
+    stable = measure_entropy_delta(
+        tmp_path, baseline_entropy=0.9, warn_delta=0.35, critical_delta=0.75
+    )
+    warn = measure_entropy_delta(
+        tmp_path, baseline_entropy=0.6, warn_delta=0.35, critical_delta=0.75
+    )
+    crit = measure_entropy_delta(
+        tmp_path, baseline_entropy=0.2, warn_delta=0.35, critical_delta=0.75
+    )
 
     assert stable["status"] == "STABLE"
     assert warn["status"] == "DRIFT_WARNING"

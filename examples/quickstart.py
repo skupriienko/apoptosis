@@ -1,4 +1,5 @@
 """Quickstart example for apoptosis: dead-code, entropy, thermal-death, and TTL audit."""
+
 from __future__ import annotations
 
 import json
@@ -41,12 +42,17 @@ def main() -> None:
         assert "passed" in ttl
         assert "overall_passed" in full
 
-        print(json.dumps({
-            "dead_symbol_count": orphans["dead_symbol_count"],
-            "current_entropy": entropy["current_entropy"],
-            "ttl_passed": ttl["passed"],
-            "overall_passed": full["overall_passed"],
-        }, indent=2))
+        print(
+            json.dumps(
+                {
+                    "dead_symbol_count": orphans["dead_symbol_count"],
+                    "current_entropy": entropy["current_entropy"],
+                    "ttl_passed": ttl["passed"],
+                    "overall_passed": full["overall_passed"],
+                },
+                indent=2,
+            )
+        )
 
 
 if __name__ == "__main__":

@@ -1,4 +1,5 @@
 """Property-based tests verifying mathematical invariants."""
+
 from __future__ import annotations
 
 import math
@@ -18,7 +19,9 @@ from apoptosis.engine import (
 
 @settings(max_examples=15, deadline=None)
 @given(counts=st.lists(st.integers(min_value=1, max_value=8), min_size=2, max_size=6))
-def test_property_shannon_entropy_bounded_by_log2_n(counts: list[int], tmp_path_factory: object) -> None:
+def test_property_shannon_entropy_bounded_by_log2_n(
+    counts: list[int], tmp_path_factory: object
+) -> None:
     import tempfile
 
     with tempfile.TemporaryDirectory() as d:
@@ -49,7 +52,9 @@ def test_property_thermal_cooling_monotonic(d1: float, delta: float) -> None:
         os.utime(f, (base_ts, base_ts))
 
         r1 = evaluate_thermal_death(root, half_life_days=90.0, now_ts=base_ts + d1 * 86400.0)
-        r2 = evaluate_thermal_death(root, half_life_days=90.0, now_ts=base_ts + (d1 + delta) * 86400.0)
+        r2 = evaluate_thermal_death(
+            root, half_life_days=90.0, now_ts=base_ts + (d1 + delta) * 86400.0
+        )
         assert r1["heat_score"] >= r2["heat_score"]
 
 
