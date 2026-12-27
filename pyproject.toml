@@ -29,11 +29,11 @@ dependencies = []
 [project.optional-dependencies]
 test = [
     "pytest>=9.2.0",
-    "hypothesis>=6.170.32",
+    "hypothesis>=6.177.1",
 ]
 dev = [
     "pytest>=9.2.0",
-    "hypothesis>=6.170.32",
+    "hypothesis>=6.177.1",
     "ruff>=0.17.8",
     "mypy>=1.14.0",
 ]
