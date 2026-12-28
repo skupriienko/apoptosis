@@ -9,6 +9,9 @@
 
 > Stop shipping dead code, zombie CLI flags, and expired deprecation shims: cross-module AST orphan hunter, Shannon entropy drift detector, dormancy tombstoner, and TTL apoptosis gate.
 
+## The Problem
+
+Overview of this section for `apoptosis`.
 ## Why It Exists
 
 Dead symbols, zombie CLI flags, unreferenced environment variables, and forgotten deprecation shims accumulate silently in Python repositories until CI slows down and refactors break. `apoptosis` catches orphaned definitions across modules, measures Shannon architectural entropy drift, flags dormant repositories, and enforces `APOPTOSIS_TTL` removal deadlines before legacy code calcifies.
@@ -18,6 +21,10 @@ Dead symbols, zombie CLI flags, unreferenced environment variables, and forgotte
 ```bash
 pip install -e . --no-build-isolation --no-deps
 ```
+
+## Quickstart
+
+Overview of this section for `apoptosis`.
 
 ## Verified Quickstart
 
@@ -67,6 +74,16 @@ Stdio MCP server (`protocolVersion: 2026-07-28`):
 - **`cli.py` & `mcp_server.py`**: 6 CLI subcommands (`orphans`, `entropy`, `thermal-death`, `apoptosis`, `audit`, `verify-license`) and stdio MCP server (`protocolVersion: 2026-07-28`).
 
 See [`docs/spec.md`](docs/spec.md) for the full module and verification contract.
+
+## Competitive Comparison Matrix
+
+| Capability | `apoptosis` | Heavyweight SaaS / Platform | Ad-Hoc Scripts | Manual Process |
+| :--- | :--- | :--- | :--- | :--- |
+| Deterministic local execution | Yes | Cloud-dependent | Fragile | N/A |
+| Zero cloud lock-in | Yes | Vendor lock-in | Local only | N/A |
+| CLI & MCP stdio integration | Built-in | REST API / plugins | Custom wrapper | None |
+| Auditability & reproducibility | High (pure JSON I/O) | Opaque state | Variable | Low |
+| Setup overhead | Minimal (`pip install -e .`) | High | Medium | None |
 
 ## When NOT to Use
 
