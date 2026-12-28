@@ -11,8 +11,7 @@
 
 ## The Problem
 
-Overview of this section for `apoptosis`.
-## Why It Exists
+Dead symbols, zombie CLI flags, unreferenced environment variables, and forgotten deprecation shims accumulate silently in Python repositories until CI slows down, refactors break, and AI agents waste context windows on dead code.
 
 Dead symbols, zombie CLI flags, unreferenced environment variables, and forgotten deprecation shims accumulate silently in Python repositories until CI slows down and refactors break. `apoptosis` catches orphaned definitions across modules, measures Shannon architectural entropy drift, flags dormant repositories, and enforces `APOPTOSIS_TTL` removal deadlines before legacy code calcifies.
 
@@ -23,10 +22,6 @@ pip install -e . --no-build-isolation --no-deps
 ```
 
 ## Quickstart
-
-Overview of this section for `apoptosis`.
-
-## Verified Quickstart
 
 Run the verified end-to-end example:
 
@@ -77,13 +72,12 @@ See [`docs/spec.md`](docs/spec.md) for the full module and verification contract
 
 ## Competitive Comparison Matrix
 
-| Capability | `apoptosis` | Heavyweight SaaS / Platform | Ad-Hoc Scripts | Manual Process |
+| Capability | `apoptosis` | `Uber Piranha` | `LaunchDarkly` MCP | `vulture` |
 | :--- | :--- | :--- | :--- | :--- |
-| Deterministic local execution | Yes | Cloud-dependent | Fragile | N/A |
-| Zero cloud lock-in | Yes | Vendor lock-in | Local only | N/A |
-| CLI & MCP stdio integration | Built-in | REST API / plugins | Custom wrapper | None |
-| Auditability & reproducibility | High (pure JSON I/O) | Opaque state | Variable | Low |
-| Setup overhead | Minimal (`pip install -e .`) | High | Medium | None |
+| Cross-module AST orphan + CLI/env flags | Built-in | Feature flags only | Flag cleanup only | Unused code only |
+| Shannon entropy drift + dormancy score | Built-in | None | None | None |
+| `APOPTOSIS_TTL: YYYY-MM-DD` gate | Built-in | Flag expiry | Provider lifecycle | None |
+| Zero runtime deps + stdio MCP | Yes (`apoptosis-mcp`) | Multi-lang CLI | SaaS + MCP | Python CLI |
 
 ## When NOT to Use
 
